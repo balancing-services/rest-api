@@ -134,6 +134,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Breaking:** The opt-in pagination mode on the cross-border energy volumes endpoint (`/balancing/energy/cross-border-volumes`), where omitting both `cursor` and `limit` returned the full result set in a single response, bounded to a 32-day period. Pagination is now always on and the 32-day period cap is gone, as announced when the mode was deprecated in 1.x
 - **Breaking:** The ambiguous unit-less fields `volume`, `averagePowerMW`, `capacity`, and `price` are removed across every response schema in favour of their explicit-unit counterparts (`volumeInMw`, `averagePowerInMw`, `capacityInMw`, `pricePerMwh`, `pricePerMwPerHour`), as announced when they were deprecated in 1.14.0
 
+## [1.21.0] - 2026-12-08
+
+### Added
+- Experimental `isForStandardProduct` on balancing capacity bid, price, procured volume and demand groups (`/balancing/capacity/bids`, `/balancing/capacity/prices`, `/balancing/capacity/procured-volumes`, `/balancing/capacity/demand`), backported from v2: whether the capacity is procured for a European standard balancing energy product (MARI for mFRR, PICASSO for aFRR). The Python client's models carry it as `is_for_standard_product`
+
+### Changed
+- Balancing capacity bid, price, procured volume and demand groups are now split by `isForStandardProduct`, as in v2: it is set for Slovakia, Czechia, France and Poland (always false for FCR), null elsewhere. In those areas, a procurement's standard and specific product capacity, which prices, procured volumes and demand served as one group and bids as two groups with nothing to tell them apart, now come as two groups identical in every other field, procurement included (e.g. Slovakia's mFRR). Elsewhere capacity bids are no longer split by product: an area's bids from before and after a change of product now share one group. A client keying capacity groups on their other fields alone must add `isForStandardProduct` (treat absent as null) to its key, and drop the groups it stored for those areas under the old key. A client on an earlier Python client version finds the field in a group's `additional_properties`; from 1.21.0 it is the typed `is_for_standard_product` attribute (`UNSET` when absent, equivalent to `None`) and no longer in `additional_properties`
+
 ## [1.20.0] - 2026-07-22
 
 ### Added
@@ -320,6 +328,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [2.0.2]: https://github.com/balancing-services/rest-api/compare/v2.0.1...v2.0.2
 [2.0.1]: https://github.com/balancing-services/rest-api/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/balancing-services/rest-api/compare/v1.20.0...v2.0.0
+[1.21.0]: https://github.com/balancing-services/rest-api/compare/v1.20.0...v1.21.0
 [1.20.0]: https://github.com/balancing-services/rest-api/compare/v1.19.0...v1.20.0
 [1.19.0]: https://github.com/balancing-services/rest-api/compare/v1.18.0...v1.19.0
 [1.18.0]: https://github.com/balancing-services/rest-api/compare/v1.17.0...v1.18.0
