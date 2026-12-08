@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.21.0] - 2026-12-08
+
 ### Added
 - Experimental `isForStandardProduct` on balancing capacity bid, price, procured volume and demand groups (`/balancing/capacity/bids`, `/balancing/capacity/prices`, `/balancing/capacity/procured-volumes`, `/balancing/capacity/demand`), backported from v2: whether the capacity is procured for a European standard balancing energy product (MARI for mFRR, PICASSO for aFRR). The Python client's models carry it as `is_for_standard_product`
 
@@ -182,7 +184,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - UTC timestamp-based period filtering
 - OpenAPI 3.0.3 specification
 
-[Unreleased]: https://github.com/balancing-services/rest-api/compare/v1.20.0...HEAD
+[Unreleased]: https://github.com/balancing-services/rest-api/compare/v1.21.0...HEAD
+[1.21.0]: https://github.com/balancing-services/rest-api/compare/v1.20.0...v1.21.0
 [1.20.0]: https://github.com/balancing-services/rest-api/compare/v1.19.0...v1.20.0
 [1.19.0]: https://github.com/balancing-services/rest-api/compare/v1.18.0...v1.19.0
 [1.18.0]: https://github.com/balancing-services/rest-api/compare/v1.17.0...v1.18.0
