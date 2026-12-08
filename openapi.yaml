@@ -2879,6 +2879,18 @@ components:
           $ref: '#/components/schemas/Direction'
         currency:
           $ref: '#/components/schemas/Currency'
+        isForStandardProduct:
+          x-experimental: true
+          type: boolean
+          nullable: true
+          description: |
+            **Experimental** — may change or be removed without notice.
+
+            Indicates if the capacity is procured for a European standard balancing energy product: a provider
+            whose capacity bid wins must offer that energy on the standard product's platform (MARI for mFRR,
+            PICASSO for aFRR). Set for procurements where capacity for multiple products is procured, telling their
+            bids apart; may be null (or absent) otherwise. Absent and null are equivalent.
+          example: true
         bids:
           type: array
           items:
@@ -2970,6 +2982,18 @@ components:
             This field is experimental and may be changed or removed without a deprecation period.
           example: "2024-08-15T14:30:00Z"
           x-experimental: true
+        isForStandardProduct:
+          x-experimental: true
+          type: boolean
+          nullable: true
+          description: |
+            **Experimental** — may change or be removed without notice.
+
+            Indicates if the capacity is procured for a European standard balancing energy product: a provider
+            whose capacity bid wins must offer that energy on the standard product's platform (MARI for mFRR,
+            PICASSO for aFRR). Set for procurements where capacity for multiple products is procured, telling their
+            prices apart; may be null (or absent) otherwise. Absent and null are equivalent.
+          example: true
         prices:
           type: array
           items:
@@ -3044,6 +3068,18 @@ components:
             This field is experimental and may be changed or removed without a deprecation period.
           example: "2024-08-15T14:30:00Z"
           x-experimental: true
+        isForStandardProduct:
+          x-experimental: true
+          type: boolean
+          nullable: true
+          description: |
+            **Experimental** — may change or be removed without notice.
+
+            Indicates if the capacity is procured for a European standard balancing energy product: a provider
+            whose capacity bid wins must offer that energy on the standard product's platform (MARI for mFRR,
+            PICASSO for aFRR). Set for procurements where capacity for multiple products is procured, telling their
+            volumes apart; may be null (or absent) otherwise. Absent and null are equivalent.
+          example: true
         volumes:
           type: array
           items:
@@ -3119,6 +3155,18 @@ components:
           example: "2024-08-15T14:30:00Z"
         demandBasis:
           $ref: '#/components/schemas/DemandBasis'
+        isForStandardProduct:
+          x-experimental: true
+          type: boolean
+          nullable: true
+          description: |
+            **Experimental** — may change or be removed without notice.
+
+            Indicates if the capacity is procured for a European standard balancing energy product: a provider
+            whose capacity bid wins must offer that energy on the standard product's platform (MARI for mFRR,
+            PICASSO for aFRR). Set for procurements where capacity for multiple products is procured, telling their
+            demands apart; may be null (or absent) otherwise. Absent and null are equivalent.
+          example: true
         demands:
           type: array
           items:

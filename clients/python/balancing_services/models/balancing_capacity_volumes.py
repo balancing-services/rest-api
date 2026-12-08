@@ -36,6 +36,13 @@ class BalancingCapacityVolumes:
             Used to distinguish different auctions (e.g., yearly vs hourly, or multiple procurement rounds).
             This field is experimental and may be changed or removed without a deprecation period.
              Example: 2024-08-15T14:30:00Z.
+        is_for_standard_product (bool | None | Unset): **Experimental** — may change or be removed without notice.
+
+            Indicates if the capacity is procured for a European standard balancing energy product: a provider
+            whose capacity bid wins must offer that energy on the standard product's platform (MARI for mFRR,
+            PICASSO for aFRR). Set for procurements where capacity for multiple products is procured, telling their
+            volumes apart; may be null (or absent) otherwise. Absent and null are equivalent.
+             Example: True.
     """
 
     area: Area
@@ -44,6 +51,7 @@ class BalancingCapacityVolumes:
     direction: Direction
     volumes: list[BalancingCapacityVolume]
     procured_at: datetime.datetime | None | Unset = UNSET
+    is_for_standard_product: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -68,6 +76,12 @@ class BalancingCapacityVolumes:
         else:
             procured_at = self.procured_at
 
+        is_for_standard_product: bool | None | Unset
+        if isinstance(self.is_for_standard_product, Unset):
+            is_for_standard_product = UNSET
+        else:
+            is_for_standard_product = self.is_for_standard_product
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -81,6 +95,8 @@ class BalancingCapacityVolumes:
         )
         if procured_at is not UNSET:
             field_dict["procuredAt"] = procured_at
+        if is_for_standard_product is not UNSET:
+            field_dict["isForStandardProduct"] = is_for_standard_product
 
         return field_dict
 
@@ -121,6 +137,15 @@ class BalancingCapacityVolumes:
 
         procured_at = _parse_procured_at(d.pop("procuredAt", UNSET))
 
+        def _parse_is_for_standard_product(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        is_for_standard_product = _parse_is_for_standard_product(d.pop("isForStandardProduct", UNSET))
+
         balancing_capacity_volumes = cls(
             area=area,
             eic_code=eic_code,
@@ -128,6 +153,7 @@ class BalancingCapacityVolumes:
             direction=direction,
             volumes=volumes,
             procured_at=procured_at,
+            is_for_standard_product=is_for_standard_product,
         )
 
         balancing_capacity_volumes.additional_properties = d
